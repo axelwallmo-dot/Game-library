@@ -1,0 +1,415 @@
+/* Använd samma boxmodell överallt och aktivera mjuk scrollning. */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    /* Grundlayout, färger och bakgrund för hela sidan. */
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        radial-gradient(circle at top, #2a2a46 0%, #171722 45%, #111118 100%);
+
+    color: #f4f4f8;
+}
+
+/* Sidhuvud och huvudrubrik. */
+
+header {
+    padding: 35px 20px 0;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 25px;
+
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    letter-spacing: 2px;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 20px rgba(255, 255, 255, 0.08);
+}
+
+/* Gemensam navigering med länkar och hover-effekt. */
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    max-width: 950px;
+    margin: 0 auto 45px;
+    padding: 12px;
+
+    background: rgba(45, 45, 68, 0.85);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.3);
+
+    backdrop-filter: blur(10px);
+}
+
+nav a {
+    color: #eeeeff;
+    text-decoration: none;
+
+    padding: 11px 17px;
+
+    border-radius: 10px;
+
+    font-size: 0.95rem;
+    font-weight: bold;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+nav a:hover {
+    background-color: #56568a;
+    color: #ffffff;
+
+    transform: translateY(-2px);
+}
+
+/* Huvudbehållaren håller innehållet centrerat. */
+
+main {
+    width: min(1100px, calc(100% - 40px));
+    margin: 0 auto;
+    padding-bottom: 60px;
+}
+
+main > h2 {
+    text-align: center;
+
+    margin: 0 0 35px;
+
+    font-size: 2rem;
+}
+
+/* Spellistorna använder ett responsivt rutnät. */
+
+#game-list,
+#favorite-list {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+
+    gap: 22px;
+}
+
+/* Spelkortens bakgrund, innehåll och hover-animation. */
+
+.game-card {
+    position: relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(53, 53, 80, 0.95),
+            rgba(35, 35, 53, 0.95)
+        );
+
+    padding: 24px;
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.25);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.35);
+
+    border-color: rgba(145, 145, 255, 0.25);
+}
+
+.game-card h2,
+.game-card h3,
+.game-card h4 {
+    margin-top: 0;
+
+    color: #ffffff;
+}
+
+.game-card h3 {
+    font-size: 1.35rem;
+}
+
+.game-card p {
+    color: #cfcfe0;
+    line-height: 1.6;
+}
+
+.game-card strong {
+    color: #ffffff;
+}
+
+/* Gemensamt utseende för länkar och knappar. */
+
+.game-card a,
+button {
+    display: inline-block;
+
+    margin-top: 10px;
+    margin-right: 8px;
+
+    padding: 10px 15px;
+
+    border: none;
+    border-radius: 9px;
+
+    background-color: #56568a;
+    color: #ffffff;
+
+    text-decoration: none;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.game-card a:hover,
+button:hover {
+    background-color: #7070aa;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+#delete-button {
+    /* Ta bort-knappen får en tydlig röd färg. */
+    background-color: #9f3f4e;
+}
+
+#delete-button:hover {
+    background-color: #bd4c5e;
+}
+
+/* Formulärets storlek, bakgrund och placering. */
+
+form {
+    max-width: 600px;
+
+    margin: 0 auto;
+
+    padding: 30px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(53, 53, 80, 0.95),
+            rgba(35, 35, 53, 0.95)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+form label {
+    /* Etiketter visas ovanför sina inmatningsfält. */
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-weight: bold;
+    color: #eeeeff;
+}
+
+form input[type="text"],
+form input[type="number"] {
+    /* Stil för text- och betygsfält. */
+    width: 100%;
+
+    margin-bottom: 20px;
+    padding: 13px 14px;
+
+    background-color: #1d1d2c;
+    color: #ffffff;
+
+    border: 1px solid #4d4d70;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 1rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="number"]:focus {
+    /* Markera fältet som användaren skriver i. */
+    border-color: #8484cc;
+
+    box-shadow:
+        0 0 0 3px rgba(132, 132, 204, 0.15);
+}
+
+form input[type="checkbox"] {
+    /* Gör favoritkryssrutan lite tydligare. */
+    margin-right: 8px;
+
+    transform: scale(1.2);
+}
+
+/* Detaljsidan får en smalare och mer fokuserad layout. */
+
+#game-details {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+#game-details .game-card {
+    padding: 35px;
+}
+
+/* Genrelistan placeras lodrätt med mellanrum. */
+
+#genre-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 35px;
+}
+
+.genre-section {
+    /* Varje genre får en egen visuell sektion. */
+    background-color: rgba(40, 40, 61, 0.65);
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.genre-section > h3 {
+    margin-top: 0;
+
+    font-size: 1.5rem;
+}
+
+.genre-games {
+    /* Spelen inom en genre visas i ett eget rutnät. */
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 18px;
+}
+
+/* Informationssektioner på om-sidan. */
+
+main > section:not(
+    #game-list,
+    #favorite-list,
+    #game-details,
+    #genre-list
+) {
+    max-width: 800px;
+
+    margin: 0 auto;
+
+    padding: 30px;
+
+    background-color: rgba(45, 45, 68, 0.75);
+
+    border-radius: 18px;
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+main section p {
+    line-height: 1.7;
+}
+
+/* Centrera meddelanden för tomma listor och fel. */
+
+#game-list > p,
+#favorite-list > p,
+#genre-list > p,
+#game-details > p {
+    text-align: center;
+
+    color: #cfcfe0;
+
+    font-size: 1.1rem;
+}
+
+/* Anpassa layouten för mindre skärmar. */
+
+@media (max-width: 700px) {
+    header {
+        padding-top: 25px;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+
+        margin-bottom: 30px;
+    }
+
+    nav a {
+        text-align: center;
+    }
+
+    main {
+        width: min(100% - 24px, 1100px);
+    }
+
+    form {
+        padding: 22px;
+    }
+
+    .game-card {
+        padding: 20px;
+    }
+}

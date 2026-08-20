@@ -1,0 +1,53 @@
+<!-- Sida för att skapa ett nytt spel. -->
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <!-- Grundinställningar och koppling till CSS. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lägg till spel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Game Library</h1>
+    </header>
+
+    <!-- Formuläret samlar in det nya spelets information. -->
+    <main>
+        <h2>Lägg till spel</h2>
+
+        <!-- Submit-händelsen hanteras av addGame.js. -->
+        <form id="game-form">
+
+            <label for="title">Titel</label>
+            <input type="text" id="title" required>
+
+            <label for="genre">Genre</label>
+            <input type="text" id="genre" required>
+
+            <label for="platform">Plattform</label>
+            <input type="text" id="platform" required>
+
+            <!-- Betyget måste ligga mellan 1 och 10. -->
+            <label for="rating">Betyg 1–10</label>
+            <input type="number" id="rating" min="1" max="10" required>
+
+            <!-- Kryssrutan sparar om spelet är en favorit. -->
+            <label>
+                <input type="checkbox" id="favorite">
+                Favorit
+            </label>
+
+            <!-- Skicka formuläret. -->
+            <button type="submit">Lägg till spel</button>
+
+        </form>
+    </main>
+
+    <!-- Ladda logiken för att lägga till spel. -->
+    <script type="module" src="js/addGame.js"></script>
+
+</body>
+</html>

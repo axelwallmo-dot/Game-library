@@ -1,0 +1,37 @@
+{
+  "games": [
+    {
+      "title": "Minecraft",
+      "genre": "Sandbox",
+      "platform": "PC",
+      "rating": 10,
+      "favorite": true,
+      "id": "1"
+    },
+    {
+      "id": "2",
+      "title": "Red Dead Redemption 2",
+      "genre": "Action Adventure",
+      "platform": "PC",
+      "rating": 10,
+      "favorite": true
+    },
+    {
+      "title": "Rocket League",
+      "genre": "Sports",
+      "platform": "PC",
+      "rating": 9,
+      "favorite": false,
+      "id": "3"
+    },
+    {
+      "title": "Grand Theft Auto V",
+      "genre": "Open world",
+      "platform": "PC",
+      "rating": 8,
+      "favorite": true,
+      "id": "Kk0mTk1Pzls"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

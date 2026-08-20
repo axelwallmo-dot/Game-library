@@ -1,0 +1,54 @@
+<!-- Sida för att redigera ett befintligt spel. -->
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <!-- Grundinställningar och koppling till CSS. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redigera spel | Game Library</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Game Library</h1>
+    </header>
+
+    <!-- Formuläret fylls med spelets nuvarande värden. -->
+    <main>
+        <h2>Redigera spel</h2>
+
+        <!-- Submit-händelsen hanteras av editGame.js. -->
+        <form id="edit-form">
+
+            <label for="title">Titel</label>
+            <input type="text" id="title" required>
+
+            <label for="genre">Genre</label>
+            <input type="text" id="genre" required>
+
+            <label for="platform">Plattform</label>
+            <input type="text" id="platform" required>
+
+            <!-- Betyget måste ligga mellan 1 och 10. -->
+            <label for="rating">Betyg 1–10</label>
+            <input type="number" id="rating" min="1" max="10" required>
+
+            <!-- Kryssrutan visar spelets favoritstatus. -->
+            <label>
+                <input type="checkbox" id="favorite">
+                Favorit
+            </label>
+
+            <!-- Spara de redigerade värdena. -->
+            <button type="submit">Spara ändringar</button>
+
+        </form>
+    </main>
+    
+    <!-- Ladda logiken för redigering. -->
+    <script type="module" src="js/editGame.js"></script>
+
+</body>
+</html>
